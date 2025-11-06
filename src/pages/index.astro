@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import TypeBlogPost from "@components/TypeBlogPost.astro";
+const blogPosts = await getCollection("blog");
+console.log(blogPosts);
+console.log("prueba");
+---
+
+<Layout title="Hola mundo">
+  <!-- component -->
+  <section class="bg-white dark:bg-gray-900">
+    <div class="px-6 py-10 mx-auto container">
+      <h1
+        class="text-3xl font-semibold text-gray-800 capitalize lg:text-4xl dark:text-white"
+      >
+        From the blog
+      </h1>
+
+      <div class="flex gap-5">
+        <a href="/blog/1" class="text-blue-500 hover:underline">Blog Paginado</a
+        >
+        <a href="/authors" class="text-blue-500 hover:underline"
+          >Ir a los autores</a
+        >
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 mt-8 md:mt-16 md:grid-cols-2">
+        {blogPosts.map((post) => <TypeBlogPost {post} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

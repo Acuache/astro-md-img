@@ -1,0 +1,12 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import CardAuthor from "@components/CardAuthor.astro";
+const authors = await getCollection("author");
+---
+
+<Layout title="Autores">
+  <section class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    {authors.map((author) => <CardAuthor {author} />)}
+  </section>
+</Layout>

@@ -1,0 +1,15 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import post05 from "../../assets/images/post-05.png";
+import { Image } from "astro:assets";
+---
+
+<Layout title="Imagenes">
+  <h1 class="text-5xl text-white">Imagenes</h1>
+  <div class="w-1/2">
+    <Image quality="high" width={300} height={300} src={post05} alt="" />
+    <Image quality="low" width={300} height={300} src={post05} alt="" />
+    <Image quality="max" width={300} height={300} src={post05} alt="" />
+    <Image quality="min" width={300} height={300} src={post05} alt="" />
+  </div>
+</Layout>
