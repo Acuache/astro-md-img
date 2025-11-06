@@ -13,5 +13,5 @@ export default defineConfig({
 
   integrations: [mdx()],
 
-  site: "https://velvety-parfait-b3ca29.netlify.app/",
+  site: "https://prueba-astro-acuache.netlify.app/",
 });
